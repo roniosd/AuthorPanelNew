@@ -30,6 +30,8 @@ import { authorName } from "@/lib/format";
 import { Avatar, Spinner, Tabs, cn, useScrollLock } from "@/components/ui";
 import NotificationList from "@/components/NotificationList";
 import Popups from "@/components/Popups";
+import Footer from "@/components/Footer";
+import logoImage from "@/assets/images/logo.png";
 
 export const MENU = [
   { to: "/", label: "Dashboard", icon: LayoutGrid, end: true },
@@ -262,7 +264,7 @@ export default function Layout() {
             <Menu className="size-4" />
           </button>
           <Link to="/">
-            <img src="/logo.png" alt="নবকথন" className="h-8 w-auto md:h-10" />
+            <img src={logoImage} alt="নবকথন" className="h-8 w-auto md:h-10" />
           </Link>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -335,10 +337,11 @@ export default function Layout() {
           </div>
         </div>
       </header>
-      <main className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:p-8">
+      <main className="p-4 pb-24 md:p-8 md:pb-24">
         <Outlet />
       </main>
       {!viewOnly && <Popups summary={summary} />}
+      <Footer />
     </div>
   );
 }

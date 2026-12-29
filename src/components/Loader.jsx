@@ -1,3 +1,5 @@
+import logoImage from "@/assets/images/logo.png";
+
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 // Branded loading states: full screen (app start / route change) and inline (inside a card or page).
@@ -15,7 +17,7 @@ export function PageLoader({ className, full }) {
       <div className="flex flex-col items-center gap-4">
         <div className="">
           <img
-            src="/logo.png"
+            src={logoImage}
             alt="নবকথন"
             className={cn("animate-pulse", full ? "h-12" : "h-8 opacity-80")}
           />

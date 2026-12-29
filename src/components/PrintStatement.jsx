@@ -4,6 +4,7 @@ import { getAll } from "@/lib/api";
 import { useMe } from "@/lib/queries";
 import { PrintPortal } from "@/components/Print";
 import { Button } from "@/components/ui";
+import logoImage from "@/assets/images/logo.png";
 
 /**
  * "Download statement / PDF" button: loads every row of a list, then prints a clean A4 statement
@@ -29,7 +30,7 @@ export default function PrintStatement({ title, url, params, columns, period, to
         <PrintPortal>
           <div className="text-[12px] text-ink">
             <div className="mb-4 flex items-end justify-between border-b-2 border-brand-700 pb-3">
-              <img src="/logo.png" alt="নবকথন" className="h-10" />
+              <img src={logoImage} alt="নবকথন" className="h-10" />
               <div className="text-right"><p className="text-lg font-bold">{title}</p><p className="bn text-slate-500">{me.name} · {period}</p></div>
             </div>
             <table className="w-full border-collapse">

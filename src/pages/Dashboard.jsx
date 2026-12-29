@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowUp,
@@ -36,6 +36,7 @@ import {
   taka,
 } from "@/lib/format";
 import { AreaChart, Donut, SparkBars } from "@/components/charts";
+import logoImage from "@/assets/images/logo.png";
 import {
   Badge,
   Card,
@@ -112,16 +113,39 @@ function MoneyCard({ label, value, icon: Icon, tone, to }) {
 function AvailableCard({ value, name }) {
   const [show, setShow] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!show) return undefined;
+    const timer = setTimeout(() => setShow(false), 5000);
+    return () => clearTimeout(timer);
+  }, [show]);
+
   return (
-    <div role="link" tabIndex={0} onClick={() => navigate("/royalty-history?type=all")} onKeyDown={(event) => event.key === "Enter" && navigate("/royalty-history?type=all")} className="relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-brand-500 via-brand-600 to-navy p-4 text-white shadow-lg shadow-brand-600/25 transition hover:shadow-xl max-sm:-order-1 max-sm:aspect-[1.6] max-sm:rounded-3xl max-sm:p-5">
+    <div
+      role="link"
+      tabIndex={0}
+      onClick={() => navigate("/royalty-history?type=all")}
+      onKeyDown={(event) =>
+        event.key === "Enter" && navigate("/royalty-history?type=all")
+      }
+      className="relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-brand-500 via-brand-600 to-navy p-4 text-white shadow-lg shadow-brand-600/25 transition hover:shadow-xl max-sm:-order-1 max-sm:aspect-[1.6] max-sm:rounded-3xl max-sm:p-5"
+    >
       <span className="pointer-events-none absolute -right-16 -bottom-20 size-56 rounded-full bg-white/5 sm:hidden" />
       <div className="flex items-center justify-between sm:hidden">
-        <img src="/logo.png" alt="নবকথন" className="h-7 w-auto brightness-0 invert" />
-        <span className="text-xs font-semibold text-white/70">Royalty Wallet</span>
+        <img
+          src={logoImage}
+          alt="নবকথন"
+          className="h-7 w-auto"
+        />
+        <span className="text-xs font-semibold text-white/70">
+          Royalty Wallet
+        </span>
       </div>
       <span className="absolute top-1/2 right-5 h-10 w-13 -translate-y-1/2 rounded-lg border border-amber-500/40 bg-[linear-gradient(90deg,transparent_45%,rgba(146,64,14,.35)_45%_55%,transparent_55%),linear-gradient(135deg,#fde68a,#f59e0b)] sm:hidden" />
       <div className="flex items-center justify-between gap-2">
-        <p className="min-w-0 truncate text-xs font-semibold text-white/80">Available balance</p>
+        <p className="min-w-0 truncate text-xs font-semibold text-white/80">
+          Available balance
+        </p>
         <Link
           to="/withdraw"
           onClick={(event) => event.stopPropagation()}
@@ -353,7 +377,14 @@ function RecentSales({ rows, total }) {
 }
 
 // Design 01: top 5 books in colour, the rest grouped as grey "Others".
-const STATUS_COLORS = ["#2456c7", "#16884a", "#e08a00", "#7c3aed", "#0f7490", "#c5ccd8"];
+const STATUS_COLORS = [
+  "#2456c7",
+  "#16884a",
+  "#e08a00",
+  "#7c3aed",
+  "#0f7490",
+  "#c5ccd8",
+];
 
 function BookStatus({ books }) {
   const [active, setActive] = useState(-1);
@@ -427,9 +458,15 @@ function BookStatus({ books }) {
               >
                 <span
                   className="grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold text-white"
-                  style={{ background: book.others ? "#94a3b8" : STATUS_COLORS[index] }}
+                  style={{
+                    background: book.others ? "#94a3b8" : STATUS_COLORS[index],
+                  }}
                 >
-                  {book.others ? <MoreVertical className="size-4" /> : index + 1}
+                  {book.others ? (
+                    <MoreVertical className="size-4" />
+                  ) : (
+                    index + 1
+                  )}
                 </span>
                 {book.others ? (
                   <div className="relative h-12 w-10 shrink-0">
@@ -471,7 +508,8 @@ function BookStatus({ books }) {
               to="/books"
               className="mt-3 flex items-center justify-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
             >
-              See all {num(books.length)} books <ChevronRight className="size-4" />
+              See all {num(books.length)} books{" "}
+              <ChevronRight className="size-4" />
             </Link>
           )}
         </>
@@ -722,7 +760,11 @@ export default function Dashboard() {
                 {num(data.sales[key].copies)} copies sold
               </p>
             </div>
-            <SparkBars values={data.sales[key].series} color={color} className="h-8 w-12 shrink-0 sm:w-24" />
+            <SparkBars
+              values={data.sales[key].series}
+              color={color}
+              className="h-8 w-12 shrink-0 sm:w-24"
+            />
           </div>
         ))}
       </div>

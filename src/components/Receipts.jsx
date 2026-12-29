@@ -2,6 +2,7 @@ import { Check, CheckCircle2, Clock3, Info, Send } from "lucide-react";
 import { useMe } from "@/lib/queries";
 import { dateTimeShort, taka, takaWords } from "@/lib/format";
 import { Avatar, MethodIcon, cn } from "@/components/ui";
+import logoImage from "@/assets/images/logo.png";
 
 const THEMES = {
   advance: {
@@ -92,7 +93,7 @@ export function ReceiptCard({ item, kind, print }) {
         )}
       >
         <span className="absolute -top-16 -right-16 size-48 rounded-full bg-white/10" />
-        <img src="/logo.png" alt="নবকথন" className="relative mx-auto h-12 " />
+        <img src={logoImage} alt="নবকথন" className="relative mx-auto h-12 " />
         <p className="relative mt-3 text-lg font-bold">{theme.title}</p>
         <span className="relative mt-2 inline-block rounded-full bg-white/20 px-3 py-0.5 text-sm font-bold">
           {item.code}

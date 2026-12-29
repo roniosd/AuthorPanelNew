@@ -116,7 +116,7 @@ export function PhotoPicker({ name, photo, preview, onFile, uploading, error, sh
       {onShowPhoto && (
         <label className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold">
           <span className="flex items-center gap-2"><Eye className="size-4 text-brand-600" /> Show my photo on the website</span>
-          <button type="button" onClick={() => onShowPhoto(!showPhoto)} className={cn("relative h-6 w-11 rounded-full transition", showPhoto ? "bg-brand-600" : "bg-slate-300")}><span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-all", showPhoto ? "left-[22px]" : "left-0.5")} /></button>
+          <button type="button" onClick={() => onShowPhoto(!showPhoto)} className={cn("relative h-6 w-11 rounded-full transition", showPhoto ? "bg-brand-600" : "bg-slate-300")}><span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-all", showPhoto ? "left-5.5" : "left-0.5")} /></button>
         </label>
       )}
     </div>

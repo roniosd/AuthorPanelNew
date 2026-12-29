@@ -12,6 +12,8 @@ import { MFS, initial } from "@/lib/format";
 import { authorPhoto, bookCover } from "@/lib/api";
 import { PageLoader } from "@/components/Loader";
 import { imageUrl } from "@/lib/imageUrl";
+import bkashImage from "@/assets/images/bkash.png";
+import nagadImage from "@/assets/images/nagad.png";
 
 export const cn = (...classes) => classes.filter(Boolean).join(" ");
 
@@ -331,7 +333,7 @@ export function MethodIcon({ method, kind, className }) {
         )}
       >
         <img
-          src={`/${type}.png`}
+          src={type === "bkash" ? bkashImage : nagadImage}
           alt={type}
           className="size-full object-contain"
         />

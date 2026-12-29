@@ -94,7 +94,7 @@ export default function Sales() {
         "sales-history",
         [
           [(row) => dateShort(row.date), "Date"],
-          ["invoiceNo", "Invoice"],
+         
           [(row) => bookName(row.book), "Book"],
           [(row) => ordinal(row.edition), "Edition"],
           ["coverPrice", "MRP"],
@@ -138,7 +138,7 @@ export default function Sales() {
               period={periodText(filter)}
               columns={[
                 ["Date", (row) => dateShort(row.date)],
-                ["Invoice", (row) => `#${row.invoiceNo || "—"}`],
+              
                 ["Book", (row) => bookName(row.book)],
                 ["Ed.", (row) => ordinal(row.edition)],
                 ["Qty", (row) => row.quantity, true],
@@ -229,7 +229,7 @@ export default function Sales() {
                     </p>
                     <p className="text-xs text-slate-400">
                       Edition {ordinal(row.edition)}
-                      {row.invoiceNo ? ` · #${row.invoiceNo}` : ""}
+                      
                     </p>
                   </div>
                   <div className="col-span-3 flex items-baseline gap-2 md:col-span-1 md:block">
